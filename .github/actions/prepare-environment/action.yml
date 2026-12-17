@@ -7,7 +7,7 @@ runs:
       shell: pwsh
       run: |
         Get-PSDrive C | Select-Object Used,Free
-        @('C:\Android', 'C:\Program Files (x86)\Android', 'C:\vcpkg', 'C:\Strawberry', 'C:\msys64', 'C:\ProgramData\chocolatey', 'C:\SeleniumWebDrivers', 'C:\Program Files\PostgreSQL', 'C:\Program Files\MySQL') | ForEach-Object {
+        @('C:\Android', 'C:\Program Files (x86)\Android', 'C:\vcpkg', 'C:\Strawberry', 'C:\msys64', 'C:\SeleniumWebDrivers', 'C:\Program Files\PostgreSQL', 'C:\Program Files\MySQL') | ForEach-Object {
           if (Test-Path $_) { Remove-Item -Recurse -Force $_ -ErrorAction SilentlyContinue }
         }
         Get-PSDrive C | Select-Object Used,Free
