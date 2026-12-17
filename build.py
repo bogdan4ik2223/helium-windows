@@ -87,6 +87,8 @@ def prepare_source(args):
         ExtractorEnum.SEVENZIP: args.sevenz_path,
         ExtractorEnum.WINRAR: args.winrar_path,
     })
+    import shutil
+    shutil.rmtree(DOWNLOAD_CACHE, ignore_errors=True)
     source.prune()
 
     if args.dev:
