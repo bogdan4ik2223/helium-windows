@@ -33,7 +33,10 @@ on:
         value: ${{ jobs.build.outputs.version }}
 permissions:
   contents: read
+  actions: read
 env:
+  GH_TOKEN: ${{ github.token }}
+  SEED_RUN_ID: "50039587050"
   WINSPARKLE_ED_KEY: ${{ vars.WINSPARKLE_ED_KEY }}
   WINSPARKLE_AUTHENTICODE_ORG: ${{ vars.WINSPARKLE_AUTHENTICODE_ORG }}
   HELIUM_BUILD_JOBS: ${{ vars.HELIUM_BUILD_JOBS }}

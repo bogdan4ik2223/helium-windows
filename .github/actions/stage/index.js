@@ -26,6 +26,13 @@ async function run() {
         await exec.exec('7z', ['x', 'C:\\helium-windows\\build\\artifacts.zip',
             '-oC:\\helium-windows\\build', '-y']);
         await io.rmRF('C:\\helium-windows\\build\\artifacts.zip');
+    } else if (!from_artifact && !upload_final && process.env.SEED_RUN_ID) {
+        await exec.exec('gh', ['run', 'download', process.env.SEED_RUN_ID,
+            '-R', process.env.GITHUB_REPOSITORY, '-n', artifactName,
+            '-D', 'C:\\helium-windows\\build']);
+        await exec.exec('7z', ['x', 'C:\\helium-windows\\build\\artifacts.zip',
+            '-oC:\\helium-windows\\build', '-y']);
+        await io.rmRF('C:\\helium-windows\\build\\artifacts.zip');
     }
 
     const args = ['build.py', '--ci', String(started_at)]
